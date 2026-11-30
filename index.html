@@ -178,6 +178,8 @@ details+details,#guides details,#guides+details{margin-top:10px}
 .glist{margin:8px 0 0;padding-left:1.2em;font-size:14px;display:grid;gap:4px}
 summary{cursor:pointer;font-weight:700;color:var(--indigo)}
 .check{display:grid;gap:6px;margin-top:8px}
+.pkgroup{font-size:12.5px;font-weight:700;color:var(--indigo);margin-top:8px}
+.pkprog{margin:0;font-size:12.5px;color:var(--muted)}
 .check label{display:flex;gap:8px;align-items:center;font-size:14px}
 .check input{width:18px;height:18px;accent-color:var(--accent)}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:8px;font-size:14px}
@@ -207,7 +209,7 @@ footer{color:var(--muted);font-size:12px;padding-block:0 30px}
   <section class="block" style="padding-bottom:24px">
     <div class="label">旅途工具</div>
     <details open>
-      <summary>行李清單（勾選會記在這支手機）</summary>
+      <summary>出國行李清單（勾選會記在這支手機）</summary>
       <div class="check" id="packing"></div>
     </details>
     <div id="guides"></div>
@@ -400,7 +402,56 @@ const TRIP = {
       hotel:null,
       meals:["飯店","自理","溫暖的家"] }
   ],
-  packing:["護照（效期 6 個月以上）","Visit Japan Web 入境 QR Code","日圓現金＋信用卡","網卡（每日 2GB）","發熱衣 2–3 套","羽絨外套（避免牛仔褲）","毛帽或耳罩、圍巾","防水手套","防水防滑靴","太陽眼鏡（雪地反光）","暖暖包","保濕乳液、護唇膏","行動電源（≤100Wh，隨身）","常備藥品（處方藥帶證明）","摺疊傘"],
+  packing:[
+    {g:"證件與文件", items:[
+      "護照（效期 6 個月以上）",
+      "簽證（台灣護照短期觀光免簽，不用辦）",
+      "Visit Japan Web 入境 QR Code",
+      "海外旅遊保險單",
+      "旅行社行程表、飛機時刻及旅館明細表",
+      "登機證（旅行社在機場團體櫃檯辦理，紙本或電子）"]},
+    {g:"錢與 3C", items:[
+      "錢包（日圓現金、信用卡、提款卡）",
+      "手機",
+      "旅行社贈送的網卡（每日 2GB），或自備 eSIM；SIM 卡針或萬字夾",
+      "充電線、充電頭（日本插座和台灣相同，不用轉接頭）",
+      "行動電源（≤100Wh，只能隨身帶，不能托運）",
+      "耳機",
+      "筆電、平板、電子書閱讀器"]},
+    {g:"禦寒與雪地（旅行社建議）", items:[
+      "發熱衣 2–3 套",
+      "羽絨外套",
+      "毛帽或耳罩、圍巾",
+      "防水手套",
+      "防水防滑靴（銀山溫泉、大內宿雪地易滑）",
+      "太陽眼鏡（雪地反光）",
+      "暖暖包",
+      "避免穿牛仔褲（濕了很冷、不易乾）"]},
+    {g:"衣物", items:[
+      "貼身衣物（穿 1 帶 3）",
+      "換洗衣物（穿 1 帶 3；車上、室內有暖氣，洋蔥式穿法）",
+      "外套（穿 1 帶 1）",
+      "鞋子（穿 1；選好走的，行程走路多）",
+      "睡衣一套"]},
+    {g:"盥洗與保養", items:[
+      "牙膏、牙刷（旅行社說明：多數飯店有提供，想用自己的再帶）",
+      "毛巾（多數飯店有提供，可不帶）",
+      "刮鬍刀",
+      "護手霜、保濕噴霧、潤唇膏（東北冬天很乾）",
+      "身體乳液（隨身液體每瓶 ≤100ml，其餘放托運）"]},
+    {g:"藥品與衛生", items:[
+      "常用藥品（暈車藥、過敏藥、感冒藥、腸胃藥；處方藥帶證明）",
+      "防疫用品（口罩、酒精搓手液、消毒濕紙巾）",
+      "面紙"]},
+    {g:"隨身小物", items:[
+      "空水瓶（過安檢後再裝水）",
+      "原子筆",
+      "眼罩、頸枕、耳塞（航程約 3–4 小時，可選擇帶）",
+      "摺疊傘",
+      "隨身包、後背包",
+      "行李箱（長榮託運 23 公斤＋手提 7 公斤；回程預留伴手禮空間）",
+      "家裡鑰匙"]}
+  ],
   contacts:[
     ["導遊","毛建翔 先生"],
     ["導遊 台灣手機","0979-000912"],
@@ -832,11 +883,20 @@ function renderDay(){
 function renderTools(){
   const done = store.get("packing") || {};
   const box = $("#packing"); box.replaceChildren();
-  TRIP.packing.forEach((item,i)=>{
-    const lab = el("label"); const cb = el("input"); cb.type="checkbox"; cb.id="pk"+i; cb.checked=!!done[item];
-    cb.addEventListener("change",()=>{ done[item]=cb.checked; store.set("packing",done); });
-    lab.append(cb, document.createTextNode(item)); box.append(lab);
+  let n = 0, total = 0, got = 0;
+  const prog = el("p","pkprog");
+  const upd = ()=>{ prog.textContent = `已準備 ${got} / ${total} 項`; };
+  TRIP.packing.forEach(grp=>{
+    const group = typeof grp === "string" ? {g:"", items:[grp]} : grp;
+    if (group.g) box.append(el("div","pkgroup",group.g));
+    group.items.forEach(item=>{
+      total++; if (done[item]) got++;
+      const lab = el("label"); const cb = el("input"); cb.type="checkbox"; cb.id="pk"+(n++); cb.checked=!!done[item];
+      cb.addEventListener("change",()=>{ done[item]=cb.checked; got += cb.checked?1:-1; upd(); store.set("packing",done); });
+      lab.append(cb, document.createTextNode(item)); box.append(lab);
+    });
   });
+  upd(); box.prepend(prog);
   const g = $("#guides"); g.replaceChildren();
   (TRIP.guides||[]).forEach(x=>{ const dt=el("details"); dt.append(el("summary",null,x.title)); const ul=el("ul","glist"); x.items.forEach(t=>ul.append(el("li",null,t))); dt.append(ul); g.append(dt); });
   const dl = $("#contacts"); dl.replaceChildren();
