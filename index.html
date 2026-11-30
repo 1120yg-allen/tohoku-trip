@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#23406b">
 <meta property="og:title" content="冬季漫步東北５日">
-<meta property="og:description" content="12/2–12/6 行程、航班、飯店、天氣穿搭與住宿附近超商">
+<meta property="og:description" content="12/2–12/6 行程、航班、飯店、天氣穿搭、住宿附近超商與自由活動交通">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px;-webkit-text-size-adjust:100%}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -139,6 +139,25 @@ ol.slist li.on a,ol.slist a:hover{background:var(--ice)}
 .slist .go{font-size:12px;color:var(--accent);white-space:nowrap}
 .snote{margin:0;font-size:12.5px;color:var(--muted)}
 
+.tgrid{display:grid;gap:10px}
+.tcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:4px;font-size:13.5px}
+.tcard p{margin:0}
+.thead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.thead b{font-size:15.5px;color:var(--indigo)}
+.ttag{font-size:11.5px;border-radius:999px;padding:1px 9px;background:var(--ice);color:var(--accent);white-space:nowrap}
+.ttime{font-size:18px;font-weight:700;color:var(--ink)}
+.twarn{color:var(--warm);background:var(--warm-bg);border-radius:8px;padding:6px 9px;font-size:12.5px}
+.tcard a{font-size:13px}
+.driver{background:var(--indigo);color:var(--bg);border-radius:14px;padding:12px 14px;display:grid;gap:4px}
+.driver small{font-size:12px;opacity:.85}
+.driver b{font-size:16px;line-height:1.5}
+.driver button{justify-self:start;margin-top:4px}
+ul.spots{list-style:none;margin:0;padding:0;display:grid;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px}
+ul.spots a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px;border-radius:8px;text-decoration:none;color:var(--ink)}
+ul.spots a:hover{background:var(--ice)}
+.scat{font-size:11.5px;font-weight:700;color:var(--accent);background:var(--ice);border-radius:6px;padding:2px 7px}
+ul.spots .go{font-size:12px;color:var(--accent);white-space:nowrap}
+
 .alts{margin-top:4px;color:var(--muted);line-height:1.5}
 .hotel,.meals{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
 .hotel b{font-size:15px}
@@ -261,17 +280,51 @@ const TRIP = {
       places:[
         {role:"上午", name:"阿武隈洞", lat:37.3410, lon:140.6140, hour:10, normal:[6,-3], area:"070000"},
         {role:"晚上自由活動", name:"仙台市區", lat:38.2601, lon:140.8822, hour:20, normal:[9,1], area:"040000"},
-        {role:"住宿周邊（推估）", name:"仙台・泉區北中山", lat:38.3060, lon:140.8200, hour:22, normal:[8,0], area:"040000"}
+        {role:"住宿周邊", name:"仙台大觀音一帶（泉區）", lat:38.3060, lon:140.8200, hour:22, normal:[8,0], area:"040000"}
       ],
       items:[
         ["上午","阿武隈洞","全長 600m 鐘乳石洞，洞內比戶外暖，外套拉開即可；地面濕滑",""],
         ["中午","午餐：東北鄉土料理","餐標 ¥2,500",""],
         ["下午","果園採果・草莓吃到飽","果園未開放時改贈季節水果","注意"],
         ["","免稅店","",""],
-        ["晚上","自由夜訪仙台市區","晚餐自理；外出請告知導遊或團友",""],
-        ["","飯店可能位在泉區郊外","查到的位置離仙台站約 7.5 公里，往返市區的方式請先問導遊","注意"]
+        ["晚上","自由夜訪仙台市區","晚餐自理；外出請告知導遊或團友。往返交通與推薦去處見下方",""],
+        ["","飯店在泉區郊外","飯店官網：離仙台站計程車約 20–25 分、巴士約 35–40 分，沒有接駁車","注意"]
       ],
-      hotel:{key:"d4", lat:38.30599, lon:140.81996, approx:"飯店位置依「仙台ヒルズゴルフ倶楽部」推估（泉區北中山，離仙台站約 7.5 公里），請向導遊確認", name:"Sendai Hills Hotel 仙台 HILLS 酒店", tel:"022-719-8711", intl:"+81-22-719-8711"},
+      hotel:{key:"d4", lat:38.30599, lon:140.81996, approx:"飯店位在泉區「仙台大觀音」附近，地圖中心為推估位置", name:"Sendai Hills Hotel 仙台 HILLS 酒店", tel:"022-719-8711", intl:"+81-22-719-8711"},
+      free:{
+        title:"自由活動：往返仙台市區",
+        hotelForDriver:"仙台ヒルズホテル（仙台大観音の近く）までお願いします。電話 022-719-8711",
+        transport:[
+          {name:"市營巴士", tag:"最省錢", time:"約 35–40 分",
+           how:"飯店步行約 2 分到「南中山・仙台大観音前」站。去程與回程都在仙台站西口巴士總站：18 號乗り場（815、825 系統，往北中山・西中山），或 19 號乗り場（X910 系統，往泉ビレジ）。",
+           warn:"12/5 是星期六，班次比平日少。末班車時間我沒查到確定資料，出門前務必用「仙台市巴士・地鐵 Navi」查好回程末班車。",
+           link:["查巴士時刻（仙台市交通局）","https://www.navi.kotsu.city.sendai.jp/dia/bustime/"]},
+          {name:"計程車", tag:"回程最推薦", time:"約 20–25 分",
+           how:"仙台站西口有計程車招呼站，排班車多。上車把下方的日文給司機看即可。",
+           warn:"車資我沒查到確定數字，以約 10 公里路程估算，大約 ¥3,500–5,000，以跳表為準。兩人以上分攤比巴士方便。"},
+          {name:"叫車 App", tag:"從飯店出發時用", time:"等車 5–20 分",
+           how:"Uber：在仙台可用，是跟計程車公司合作叫一般計程車，台灣原本的帳號和信用卡就能用，最方便。GO：日本車輛最多的叫車 App。DiDi：仙台也能叫車。",
+           warn:"郊區叫車可能要等比較久，建議請飯店櫃台幫忙叫計程車最穩。日本的 LINE 沒有叫車功能。"}
+        ],
+        plan:[
+          ["17:45","飯店出發","搭巴士或請櫃台叫計程車"],
+          ["18:30","抵達仙台站","巴士到西口；先查好回程末班車"],
+          ["18:30–19:45","晚餐","仙台站 3 樓牛舌通り，人多時要排隊"],
+          ["19:45–21:15","逛街看燈飾","一番町、Clis Road 商店街，或定禪寺通燈飾"],
+          ["21:15","回到仙台站西口","計程車招呼站排隊；搭巴士的話提早 15 分到站"],
+          ["約 21:45","回到飯店","隔天要早起退房，別逛太晚"]
+        ],
+        spots:[
+          {cat:"吃", name:"牛たん通り（牛舌通り）", note:"仙台站 3 樓，利久、喜助、善治郎、伊達の牛たん本舗等名店集中，不用出車站", q:"牛たん通り 仙台駅"},
+          {cat:"吃", name:"すし通り（壽司通り）", note:"同在仙台站 3 樓，吃三陸海鮮", q:"すし通り 仙台駅"},
+          {cat:"吃", name:"文化橫丁・壱弐參橫丁", note:"一番町附近的昭和小酒館巷弄，冬天可以點「せり鍋」（仙台芹菜鍋）", q:"文化横丁 仙台"},
+          {cat:"甜點", name:"ずんだ茶寮", note:"毛豆泥奶昔是仙台名物，仙台站內就有店", q:"ずんだ茶寮 仙台駅"},
+          {cat:"逛", name:"SENDAI 光之樂章（定禪寺通）", note:"12 月的燈飾活動，舉辦日期和點燈時間以官方公告為準；從仙台站走約 20 分，或搭地鐵到勾當台公園站", q:"定禅寺通 光のページェント"},
+          {cat:"逛", name:"一番町・Clis Road 商店街", note:"有屋頂的拱廊商店街，下雪也好逛，藥妝、伴手禮、服飾都有", q:"クリスロード商店街"},
+          {cat:"買", name:"S-PAL 仙台・仙台 PARCO", note:"車站直通的百貨，晚上逛最省時間", q:"エスパル仙台"}
+        ]
+      },
+
       meals:["飯店","東北鄉土料理","自理"] },
 
     { date:"2026-12-06", title:"松島 → 五大堂 → AEON → 返台", route:"仙台 → 松島 → AEON MALL → 仙台空港 → 桃園",
@@ -487,6 +540,57 @@ function storeSection(h){
   return sec;
 }
 
+/* ---------- 自由活動：交通與推薦 ---------- */
+function freeSection(f){
+  const wrap = el("section","block");
+  wrap.append(el("div","label", f.title));
+
+  const tgrid = el("div","tgrid");
+  f.transport.forEach(t=>{
+    const c = el("div","tcard");
+    const hd = el("div","thead");
+    hd.append(el("b",null,t.name), el("span","ttag",t.tag));
+    c.append(hd, el("div","ttime num",t.time), el("p",null,t.how));
+    if (t.warn) c.append(el("p","twarn",t.warn));
+    if (t.link){ const a=el("a",null,t.link[0]); a.href=t.link[1]; a.target="_blank"; a.rel="noopener"; c.append(a); }
+    tgrid.append(c);
+  });
+  wrap.append(tgrid);
+
+  // 給司機看的日文
+  const drv = el("div","driver");
+  drv.append(el("small",null,"回程給計程車司機看"), el("b",null,f.hotelForDriver));
+  const btn = el("button","refresh","複製日文"); btn.type="button";
+  btn.addEventListener("click",()=>{
+    const done=()=>{ btn.textContent="已複製"; setTimeout(()=>btn.textContent="複製日文",1500); };
+    try { navigator.clipboard.writeText(f.hotelForDriver).then(done,()=>{}); } catch(e){}
+  });
+  drv.append(btn);
+  wrap.append(drv);
+
+  wrap.append(el("div","label","建議時間安排（時間抓得比較寬）"));
+  const ol = el("ol","tl");
+  f.plan.forEach(([t,title,note])=>{
+    const li=el("li"); li.append(el("div","tm",t));
+    const ev=el("div","ev"); ev.append(el("b",null,title)); if (note) ev.append(el("p",null,note));
+    li.append(ev); ol.append(li);
+  });
+  wrap.append(ol);
+
+  wrap.append(el("div","label","推薦去處・吃什麼"));
+  const ul = el("ul","spots");
+  f.spots.forEach(sp=>{
+    const li=el("li"); const a=el("a");
+    a.href=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(sp.q)}`; a.target="_blank"; a.rel="noopener";
+    a.append(el("span","scat",sp.cat));
+    const b=el("span","sbody"); b.append(el("b",null,sp.name), el("small",null,sp.note));
+    a.append(b, el("span","go","地圖 ›"));
+    li.append(a); ul.append(li);
+  });
+  wrap.append(ul);
+  return wrap;
+}
+
 /* ---------- 畫面 ---------- */
 let current = 0;
 
@@ -631,6 +735,9 @@ function renderDay(){
     const line = el("div"); line.append(a); h.append(line);
     hsec.append(h); m.append(hsec);
     if (d.hotel.lat) m.append(storeSection(d.hotel));
+  }
+  if (d.free){
+    m.append(freeSection(d.free));
   }
 }
 
