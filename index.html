@@ -148,6 +148,9 @@ ol.slist li.on a,ol.slist a:hover{background:var(--ice)}
 .ttime{font-size:18px;font-weight:700;color:var(--ink)}
 .twarn{color:var(--warm);background:var(--warm-bg);border-radius:8px;padding:6px 9px;font-size:12.5px}
 .tcard a{font-size:13px}
+.ttimes{margin:4px 0;display:grid;gap:2px}
+.ttimes dt{font-size:12px;color:var(--muted)}
+.ttimes dd{margin:0 0 6px;font-weight:700;color:var(--indigo);line-height:1.5}
 .driver{background:var(--indigo);color:var(--bg);border-radius:14px;padding:12px 14px;display:grid;gap:4px}
 .driver small{font-size:12px;opacity:.85}
 .driver b{font-size:16px;line-height:1.5}
@@ -295,10 +298,15 @@ const TRIP = {
         title:"自由活動：往返仙台市區",
         hotelForDriver:"仙台ヒルズホテル（仙台大観音の近く）までお願いします。電話 022-719-8711",
         transport:[
-          {name:"市營巴士", tag:"最省錢", time:"約 35–40 分",
-           how:"飯店步行約 2 分到「南中山・仙台大観音前」站。去程與回程都在仙台站西口巴士總站：18 號乗り場（815、825 系統，往北中山・西中山），或 19 號乗り場（X910 系統，往泉ビレジ）。",
-           warn:"12/5 是星期六，班次比平日少。末班車時間我沒查到確定資料，出門前務必用「仙台市巴士・地鐵 Navi」查好回程末班車。",
-           link:["查巴士時刻（仙台市交通局）","https://www.navi.kotsu.city.sendai.jp/dia/bustime/"]},
+          {name:"市營巴士 815／825 系統", tag:"週六實際班次", time:"約 30–35 分",
+           how:"飯店步行約 2 分到「南中山・仙台大観音前」站。仙台站端在西口巴士總站 18 號乗り場（飯店官網資訊）。",
+           times:[
+             ["去程：南中山・仙台大観音前 → 仙台駅","16:30・16:50・17:30・17:50・18:45・19:45・20:45（末班）"],
+             ["回程：仙台駅前 → 北中山・西中山方向","18:10・18:40・19:10・19:40・20:10・20:40・21:10・21:45（末班，約 22:15 到站）"]
+           ],
+           warn:"以上是仙台市交通局 2026/4/1 改正的「土曜」班表，12/5 是星期六適用。末班車 21:45 錯過就只能搭計程車，建議搭 21:10 那班。",
+           links:[["飯店附近站牌時刻表（往返兩方向）","https://www.navi.kotsu.city.sendai.jp/dia/bustime/bus/result.cgi?FreeSelectCode=9159&FreeSelectSeq=*"],
+                  ["仙台駅前全部班次時刻表","https://www.navi.kotsu.city.sendai.jp/dia/bustime/bus/result.cgi?FreeSelectCode=50&FreeSelectSeq=*"]]},
           {name:"計程車", tag:"回程最推薦", time:"約 20–25 分",
            how:"仙台站西口有計程車招呼站，排班車多。上車把下方的日文給司機看即可。",
            warn:"車資我沒查到確定數字，以約 10 公里路程估算，大約 ¥3,500–5,000，以跳表為準。兩人以上分攤比巴士方便。"},
@@ -307,17 +315,20 @@ const TRIP = {
            warn:"郊區叫車可能要等比較久，建議請飯店櫃台幫忙叫計程車最穩。日本的 LINE 沒有叫車功能。"}
         ],
         plan:[
-          ["17:45","飯店出發","搭巴士或請櫃台叫計程車"],
-          ["18:30","抵達仙台站","巴士到西口；先查好回程末班車"],
-          ["18:30–19:45","晚餐","仙台站 3 樓牛舌通り，人多時要排隊"],
-          ["19:45–21:15","逛街看燈飾","一番町、Clis Road 商店街，或定禪寺通燈飾"],
-          ["21:15","回到仙台站西口","計程車招呼站排隊；搭巴士的話提早 15 分到站"],
-          ["約 21:45","回到飯店","隔天要早起退房，別逛太晚"]
+          ["17:20","從飯店出發","走約 2 分到「南中山・仙台大観音前」站"],
+          ["17:30","搭 S815 往仙台駅","週六班次；錯過的話下一班是 17:50（S825）"],
+          ["約 18:05","抵達仙台站西口","巴士實際行駛時間會受塞車影響"],
+          ["18:15–19:30","晚餐","仙台站 3 樓牛舌通り，人多時要排隊"],
+          ["19:30–20:45","逛街看燈飾","一番町、Clis Road 商店街，或定禪寺通燈飾"],
+          ["21:00","回到仙台站西口 18 號乗り場","提早 10 分到站排隊"],
+          ["21:10","搭回程巴士","約 21:40 到站；末班 21:45（約 22:15 到）是最後保險"],
+          ["約 21:45","回到飯店","趕不上末班車就到西口計程車招呼站搭計程車"]
         ],
         sources:[
           ["飯店官方交通資訊","https://www.pacificgolf.co.jp/sendaihills/hotel/access/"],
           ["飯店常見問題（無接駁車）","https://help.pacificgolf.co.jp/HotelFaq/category2.php?idc=4"],
-          ["仙台市巴士 南中山・仙台大観音前","https://www.navi.kotsu.city.sendai.jp/dia/bustime/bus/result.cgi?FreeSelectCode=9159&FreeSelectSeq=*"],
+          ["仙台市交通局 時刻表（南中山・仙台大観音前）","https://www.navi.kotsu.city.sendai.jp/dia/bustime/bus/result.cgi?FreeSelectCode=9159&FreeSelectSeq=*"],
+          ["仙台市交通局 時刻表（仙台駅前）","https://www.navi.kotsu.city.sendai.jp/dia/bustime/bus/result.cgi?FreeSelectCode=50&FreeSelectSeq=*"],
           ["Uber 仙台","https://www.uber.com/global/ja/cities/sendai"],
           ["仙台叫車 App 比較","https://www.correc.co.jp/taxiappnavi/takusiapurisendai"]
         ],
@@ -558,8 +569,9 @@ function freeSection(f){
     const hd = el("div","thead");
     hd.append(el("b",null,t.name), el("span","ttag",t.tag));
     c.append(hd, el("div","ttime num",t.time), el("p",null,t.how));
+    if (t.times){ const dl=el("dl","ttimes"); t.times.forEach(([k,v])=>dl.append(el("dt",null,k), el("dd","num",v))); c.append(dl); }
     if (t.warn) c.append(el("p","twarn",t.warn));
-    if (t.link){ const a=el("a",null,t.link[0]); a.href=t.link[1]; a.target="_blank"; a.rel="noopener"; c.append(a); }
+    (t.links||[]).forEach(([txt,href])=>{ const a=el("a",null,txt); a.href=href; a.target="_blank"; a.rel="noopener"; c.append(a); });
     tgrid.append(c);
   });
   wrap.append(tgrid);
@@ -596,7 +608,7 @@ function freeSection(f){
   });
   wrap.append(ul);
   if (f.sources){
-    const src = el("p","snote"); src.append(document.createTextNode("資料來源（2026/11/30 查詢）："));
+    const src = el("p","snote"); src.append(document.createTextNode("資料來源（2026/11/30 查詢，巴士為官方 2026/4/1 改正班表）："));
     f.sources.forEach(([t,u],i)=>{ const a=el("a",null,t); a.href=u; a.target="_blank"; a.rel="noopener"; if (i) src.append(document.createTextNode("、")); src.append(a); });
     wrap.append(src);
   }
