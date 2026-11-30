@@ -5,12 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#23406b">
 <meta property="og:title" content="冬季漫步東北５日">
-<meta property="og:description" content="12/2–12/6 行程、航班、飯店與每日天氣穿搭">
+<meta property="og:description" content="12/2–12/6 行程、航班、飯店、天氣穿搭與住宿附近超商">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px;-webkit-text-size-adjust:100%}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
 <title>東北冬旅手帖</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
@@ -109,6 +108,37 @@ ol.tl li:last-child{border-bottom:0}
 .flight p{margin:0;font-size:12.5px;opacity:.85}
 .ev .tag.warn{background:var(--warm-bg);color:var(--warm);border-color:transparent}
 ol.tl li.caution .tm{color:var(--warm)}
+.stores{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+@media (min-width:520px){.stores{grid-template-columns:200px minmax(0,1fr)}}
+.mapwrap{display:grid;gap:6px;justify-items:center;align-content:start}
+.smap{width:100%;max-width:230px;height:auto;background:var(--ice);border-radius:50%}
+.smap .ring{fill:none;stroke:var(--accent);stroke-opacity:.4;stroke-dasharray:3 4}
+.smap .ringlabel{font:10px var(--font-num);fill:var(--muted)}
+.smap .hotelpin{fill:var(--warm);stroke:var(--surface);stroke-width:2}
+.smap .dot{cursor:pointer}
+.smap .dot circle{stroke:var(--surface);stroke-width:2}
+.smap .dot text{font:700 10px var(--font-num);fill:var(--surface);pointer-events:none}
+.smap .cvs circle{fill:var(--accent)}
+.smap .sup circle{fill:var(--ok)}
+.smap .dot.on circle{stroke:var(--ink);stroke-width:2.5}
+.legend{display:flex;gap:10px;font-size:11.5px;color:var(--muted)}
+.lg::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.lg.cvs::before{background:var(--accent)}
+.lg.sup::before{background:var(--ok)}
+.lg.htl::before{background:var(--warm);border-radius:2px}
+ol.slist{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-height:320px;overflow-y:auto;align-content:start}
+ol.slist a{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 6px;border-radius:8px;text-decoration:none;color:var(--ink)}
+ol.slist li.on a,ol.slist a:hover{background:var(--ice)}
+.slist .no{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--surface)}
+.slist .no.cvs{background:var(--accent)}
+.slist .no.sup{background:var(--ok)}
+.sbody{display:grid;min-width:0}
+.sbody b{font-size:14px;overflow-wrap:anywhere}
+.sbody small{font-size:12px;color:var(--muted)}
+.sbody small.h24{color:var(--ok);font-weight:500}
+.slist .go{font-size:12px;color:var(--accent);white-space:nowrap}
+.snote{margin:0;font-size:12.5px;color:var(--muted)}
+
 .alts{margin-top:4px;color:var(--muted);line-height:1.5}
 .hotel,.meals{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
 .hotel b{font-size:15px}
@@ -182,7 +212,7 @@ const TRIP = {
       places:[
         {role:"出發 07:45 集合", name:"桃園機場", lat:25.0777, lon:121.2328, tz:"Asia/Taipei", tw:true, hour:8, normal:[22,16], links:TW_LINKS},
         {role:"抵達 14:25", name:"仙台空港", lat:38.1397, lon:140.9170, hour:14, normal:[9,1], area:"040000"},
-        {role:"住宿周邊", name:"山形・天童溫泉", lat:38.3577, lon:140.3782, hour:20, normal:[6,-2], area:"060000"}
+        {role:"住宿周邊", name:"天童溫泉・黑田飯店", lat:38.3610, lon:140.3832, hour:20, normal:[6,-2], area:"060000"}
       ],
       items:[
         ["07:45","桃園機場第二航廈 長榮航空團體櫃檯集合","機場服務專線：小周 0937-012974",""],
@@ -190,7 +220,7 @@ const TRIP = {
         ["14:25","抵達仙台空港（日本時間）","入境需按指紋、拍臉部照片；之後搭車前往天童溫泉",""],
         ["晚上","飯店內用迎賓會席料理","",""]
       ],
-      hotel:{name:"Hotel View Kuroda 天童黑田飯店", tel:"023-654-1515", intl:"+81-23-654-1515"},
+      hotel:{key:"d1", lat:38.36105, lon:140.38324, name:"Hotel View Kuroda 天童黑田飯店", tel:"023-654-1515", intl:"+81-23-654-1515"},
       meals:["溫暖的家","機上套餐","飯店迎賓會席"] },
 
     { date:"2026-12-03", title:"銀山溫泉 → 上杉神社 → 豬苗代湖", route:"天童 → 銀山溫泉 → 米澤 → 豬苗代湖 → 會津東山溫泉",
@@ -198,7 +228,7 @@ const TRIP = {
         {role:"上午", name:"銀山溫泉街", lat:38.5700, lon:140.5300, hour:9, normal:[3,-3], area:"060000"},
         {role:"中午", name:"米澤・上杉神社", lat:37.9105, lon:140.1037, hour:12, normal:[4,-2], area:"060000"},
         {role:"下午", name:"豬苗代湖", lat:37.4800, lon:140.0900, hour:15, normal:[4,-3], area:"070000"},
-        {role:"住宿周邊", name:"會津・東山溫泉", lat:37.4790, lon:139.9530, hour:20, normal:[5,-2], area:"070000"}
+        {role:"住宿周邊", name:"會津東山溫泉・飯店", lat:37.4679, lon:139.9626, hour:20, normal:[5,-2], area:"070000"}
       ],
       items:[
         ["上午","銀山溫泉街散策","NHK「阿信」拍攝地，大正浪漫木造旅館街，可泡足湯；石板路易結冰",""],
@@ -208,14 +238,14 @@ const TRIP = {
         ["傍晚","豬苗代湖","日本第四大湖，10 月下旬起有白天鵝渡冬；湖畔風大",""],
         ["晚上","飯店內用時令精選自助餐","",""]
       ],
-      hotel:{name:"東山 grand hotel（會津東山溫泉）", tel:"0120-681-126", note:"0120 為日本國內免付費電話，從台灣撥不通"},
+      hotel:{key:"d2", lat:37.46794, lon:139.96263, name:"東山 grand hotel（會津東山溫泉）", tel:"0120-681-126", note:"0120 為日本國內免付費電話，從台灣撥不通"},
       meals:["飯店","米澤牛料理","飯店自助餐"] },
 
     { date:"2026-12-04", title:"鶴之城 → 會津鐵道 → 大內宿", route:"會津若松 → 會津鐵道 → 大內宿 → 蘆之牧溫泉",
       places:[
         {role:"上午", name:"會津若松・鶴之城", lat:37.4876, lon:139.9298, hour:9, normal:[5,-2], area:"070000"},
         {role:"下午", name:"大內宿（山區）", lat:37.3300, lon:139.8610, hour:14, normal:[2,-4], area:"070000"},
-        {role:"住宿周邊", name:"蘆之牧溫泉", lat:37.3990, lon:139.9580, hour:20, normal:[3,-4], area:"070000"}
+        {role:"住宿周邊", name:"蘆之牧溫泉・飯店", lat:37.3677, lon:139.9122, hour:20, normal:[3,-4], area:"070000"}
       ],
       items:[
         ["上午","會津若松鶴之城","日本百大名城，外觀參觀，不上天守閣",""],
@@ -224,22 +254,24 @@ const TRIP = {
         ["下午","大內宿","江戶宿場町茅草屋聚落，坡道與雪地易滑，請穿防滑鞋",""],
         ["晚上","飯店內用迎賓會席料理","",""]
       ],
-      hotel:{name:"蘆之牧 Grand Hotel", tel:"0242-92-2221", intl:"+81-242-92-2221"},
+      hotel:{key:"d3", lat:37.36769, lon:139.91223, name:"蘆之牧 Grand Hotel", tel:"0242-92-2221", intl:"+81-242-92-2221"},
       meals:["飯店","會津輪箱飯","飯店迎賓會席"] },
 
     { date:"2026-12-05", title:"阿武隈洞 → 草莓吃到飽 → 仙台夜遊", route:"蘆之牧 → 阿武隈洞 → 果園 → 免稅店 → 仙台",
       places:[
         {role:"上午", name:"阿武隈洞", lat:37.3410, lon:140.6140, hour:10, normal:[6,-3], area:"070000"},
-        {role:"晚上・住宿周邊", name:"仙台市區", lat:38.2601, lon:140.8822, hour:20, normal:[9,1], area:"040000"}
+        {role:"晚上自由活動", name:"仙台市區", lat:38.2601, lon:140.8822, hour:20, normal:[9,1], area:"040000"},
+        {role:"住宿周邊（推估）", name:"仙台・泉區北中山", lat:38.3060, lon:140.8200, hour:22, normal:[8,0], area:"040000"}
       ],
       items:[
         ["上午","阿武隈洞","全長 600m 鐘乳石洞，洞內比戶外暖，外套拉開即可；地面濕滑",""],
         ["中午","午餐：東北鄉土料理","餐標 ¥2,500",""],
         ["下午","果園採果・草莓吃到飽","果園未開放時改贈季節水果","注意"],
         ["","免稅店","",""],
-        ["晚上","自由夜訪仙台市區","晚餐自理；外出請告知導遊或團友",""]
+        ["晚上","自由夜訪仙台市區","晚餐自理；外出請告知導遊或團友",""],
+        ["","飯店可能位在泉區郊外","查到的位置離仙台站約 7.5 公里，往返市區的方式請先問導遊","注意"]
       ],
-      hotel:{name:"Sendai Hills Hotel 仙台 HILLS 酒店", tel:"022-719-8711", intl:"+81-22-719-8711"},
+      hotel:{key:"d4", lat:38.30599, lon:140.81996, approx:"飯店位置依「仙台ヒルズゴルフ倶楽部」推估（泉區北中山，離仙台站約 7.5 公里），請向導遊確認", name:"Sendai Hills Hotel 仙台 HILLS 酒店", tel:"022-719-8711", intl:"+81-22-719-8711"},
       meals:["飯店","東北鄉土料理","自理"] },
 
     { date:"2026-12-06", title:"松島 → 五大堂 → AEON → 返台", route:"仙台 → 松島 → AEON MALL → 仙台空港 → 桃園",
@@ -297,6 +329,9 @@ const TRIP = {
   ]
 };
 /* ====== 資料段結束 ====== */
+/* 住宿周邊超商・超市：OpenStreetMap 資料，2026/11/30 整理。欄位：名稱, 類別, c=超商/s=超市, 緯度, 經度, 營業時間 */
+const STORES = {"d1": [["ファミリーマート", "全家", "c", 38.362367, 140.38144, ""], ["ローソン", "LAWSON", "c", 38.363824, 140.381501, ""], ["ローソン", "LAWSON", "c", 38.360165, 140.377434, "24/7"], ["マックスバリュ", "超市", "s", 38.356445, 140.38536, "24/7"], ["ヤマザワ", "超市", "s", 38.359544, 140.37636, ""], ["セブン-イレブン", "7-ELEVEN", "c", 38.355329, 140.38246, "24/7"], ["ローソン", "LAWSON", "c", 38.366787, 140.3852, ""], ["ファミリーマート", "全家", "c", 38.365351, 140.3779, ""], ["ヨークベニマル", "超市", "s", 38.367627, 140.380729, ""], ["セブン-イレブン", "7-ELEVEN", "c", 38.367356, 140.377159, ""], ["びっくり市 天童店", "超市", "s", 38.362667, 140.373044, ""], ["ファミリーマート", "全家", "c", 38.365155, 140.37353, ""], ["FamilyMart", "全家", "c", 38.352663, 140.386634, ""], ["ファミリーマート", "全家", "c", 38.352652, 140.386616, ""], ["ファミリーマート", "全家", "c", 38.359139, 140.371618, ""]], "d2": [["松本家", "超市", "s", 37.478092, 139.962792, ""]], "d3": [["セブン-イレブン", "7-ELEVEN", "c", 37.366367, 139.917601, "24/7"]], "d4": [["ジャパンミート生鮮館", "超市", "s", 38.301294, 140.820296, ""], ["ヨークベニマル", "超市", "s", 38.310652, 140.821358, "Mo-Su 09:30-21:30"], ["セブン-イレブン", "7-ELEVEN", "c", 38.299379, 140.821747, "24/7"], ["ミニストップ", "MINISTOP", "c", 38.309422, 140.812172, "24/7"], ["ファミリーマート", "全家", "c", 38.299704, 140.812647, "24/7"], ["ファミリーマート", "全家", "c", 38.310522, 140.829482, "24/7"], ["セブン-イレブン", "7-ELEVEN", "c", 38.30708, 140.832069, "24/7"], ["イオン", "AEON", "s", 38.297863, 140.82723, ""], ["ファミリーマート", "全家", "c", 38.2994, 140.829827, "24/7"]]};
+
 
 const WMO = {0:["晴","☀"],1:["晴時多雲","🌤"],2:["多雲","⛅"],3:["陰","☁"],45:["霧","🌫"],48:["霧凇","🌫"],51:["毛毛雨","🌦"],53:["毛毛雨","🌦"],55:["毛毛雨","🌦"],56:["凍雨","🌧"],57:["凍雨","🌧"],61:["小雨","🌧"],63:["雨","🌧"],65:["大雨","🌧"],66:["凍雨","🌧"],67:["凍雨","🌧"],71:["小雪","🌨"],73:["雪","🌨"],75:["大雪","❄"],77:["霰","🌨"],80:["陣雨","🌦"],81:["陣雨","🌧"],82:["強陣雨","⛈"],85:["陣雪","🌨"],86:["強陣雪","❄"],95:["雷雨","⛈"],96:["雷雨夾冰雹","⛈"],99:["雷雨夾冰雹","⛈"]};
 const $ = s => document.querySelector(s);
@@ -372,6 +407,84 @@ async function loadWeather(force){
   const t = new Date().toLocaleTimeString("zh-TW",{hour:"2-digit",minute:"2-digit"});
   state.textContent = !ok ? (SNAPSHOT ? `無法即時連線，顯示 ${SNAPSHOT.at} 的預報快照` : "目前無法取得即時預報，先顯示 12 月平年值") : `已更新 ${t}`;
   render();
+}
+
+/* ---------- 住宿周邊超商 ---------- */
+const WALK = m => Math.max(1, Math.round(m*1.3/80));   // 直線距離 ×1.3 估算繞路，每分鐘走 80m
+function meters(a,b,c,e){ const r=Math.PI/180, x=(e-b)*r*Math.cos((a+c)/2*r), y=(c-a)*r; return 6371000*Math.hypot(x,y); }
+const SVGNS = "http://www.w3.org/2000/svg";
+const sv = (tag,attrs)=>{ const e=document.createElementNS(SVGNS,tag); for (const k in attrs) e.setAttribute(k,attrs[k]); return e; };
+
+function storeSection(h){
+  const sec = el("section","block");
+  sec.append(el("div","label","住宿附近超商・超市（步行 15 分內）"));
+  const raw = (STORES[h.key]||[]).map(([name,label,t,lat,lon,hours])=>{
+    const m = meters(h.lat,h.lon,lat,lon);
+    return {name,label,t,lat,lon,hours,m,min:WALK(m),
+      dx:(lon-h.lon)*111320*Math.cos(h.lat*Math.PI/180), dy:(lat-h.lat)*110540};
+  }).sort((a,b)=>a.m-b.m);
+  const near = raw.filter(s=>s.min<=15);
+  const list = near.length ? near : raw.slice(0,1);
+  const box = el("div","stores");
+
+  // 小地圖：飯店在中心，虛線圈為步行 5／10／15 分鐘
+  const R = 150, maxM = Math.max(923, ...list.map(s=>s.m)), k = (R-14)/maxM;
+  const svg = sv("svg",{viewBox:`${-R-6} ${-R-6} ${2*R+12} ${2*R+12}`, class:"smap", role:"img", "aria-label":"飯店周邊超商位置圖"});
+  [5,10,15].forEach(mn=>{
+    const rr = mn*80/1.3*k; if (rr > R+2) return;
+    svg.append(sv("circle",{cx:0,cy:0,r:rr,class:"ring"}));
+    const t = sv("text",{x:0,y:-rr+11,class:"ringlabel","text-anchor":"middle"}); t.textContent = `${mn} 分`; svg.append(t);
+  });
+  const nt = sv("text",{x:0,y:R+2,class:"ringlabel","text-anchor":"middle"}); nt.textContent = "上方為北"; svg.append(nt);
+
+  const rows = [];
+  let dots = [];
+  const select = i=>{ rows.forEach((r,j)=>r.classList.toggle("on",i===j)); dots.forEach((c,j)=>c.classList.toggle("on",i===j)); };
+  dots = list.map((s,i)=>{
+    const g = sv("g",{class:"dot "+(s.t==="s"?"sup":"cvs"), transform:`translate(${(s.dx*k).toFixed(1)} ${(-s.dy*k).toFixed(1)})`, tabindex:"0"});
+    g.append(sv("circle",{r:9}));
+    const t = sv("text",{y:3.5,"text-anchor":"middle"}); t.textContent = String(i+1); g.append(t);
+    g.addEventListener("click",()=>{ select(i); rows[i].scrollIntoView({block:"nearest"}); });
+    return g;
+  });
+  dots.slice().reverse().forEach(g=>svg.append(g));
+  svg.append(sv("rect",{x:-7,y:-7,width:14,height:14,rx:3,class:"hotelpin"}));
+  const mapWrap = el("div","mapwrap"); mapWrap.append(svg);
+  const leg = el("div","legend"); leg.append(el("span","lg cvs","超商"), el("span","lg sup","超市"), el("span","lg htl","飯店"));
+  mapWrap.append(leg);
+
+  const ol = el("ol","slist");
+  list.forEach((s,i)=>{
+    const li = el("li");
+    const a = el("a");
+    a.href = `https://www.google.com/maps/dir/?api=1&origin=${h.lat},${h.lon}&destination=${s.lat},${s.lon}&travelmode=walking`;
+    a.target = "_blank"; a.rel = "noopener";
+    a.append(el("span","no num "+(s.t==="s"?"sup":"cvs"), String(i+1)));
+    const body = el("span","sbody");
+    body.append(el("b",null,s.name));
+    body.append(el("small",null,`${s.label}・步行約 ${s.min} 分`));
+    const hrs = s.hours==="24/7" ? "24 小時營業"
+      : s.hours ? `營業 ${s.hours}`
+      : (s.t==="c" ? "營業時間未登錄（日本超商多為 24 小時）" : "營業時間未登錄，請在 Google 地圖確認");
+    body.append(el("small", s.hours==="24/7" ? "h24" : "hrs", hrs));
+    a.append(body, el("span","go","路線 ›"));
+    a.addEventListener("focus",()=>select(i));
+    a.addEventListener("mouseenter",()=>select(i));
+    li.append(a); ol.append(li); rows.push(li);
+  });
+  box.append(mapWrap, ol);
+  sec.append(box);
+
+  const foot = el("p","snote");
+  if (!near.length) foot.append(document.createTextNode(`步行 15 分鐘內沒有找到超商，最近一間約 ${list[0] ? list[0].min : "?"} 分鐘。溫泉區晚上路暗，建議白天在休息站或超市先買好。`));
+  if (h.approx) foot.append(document.createTextNode(h.approx + "。"));
+  foot.append(document.createTextNode("步行時間依直線距離估算，點店名會開啟 Google 地圖步行路線。"));
+  const more = el("a",null,"在 Google 地圖找更多附近超商");
+  more.href = `https://www.google.com/maps/search/%E3%82%B3%E3%83%B3%E3%83%93%E3%83%8B/@${h.lat},${h.lon},16z`;
+  more.target = "_blank"; more.rel = "noopener";
+  foot.append(document.createTextNode(" "), more);
+  sec.append(foot);
+  return sec;
 }
 
 /* ---------- 畫面 ---------- */
@@ -517,6 +630,7 @@ function renderDay(){
     const a = el("a",null,"在 Google 地圖開啟"); a.href=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.hotel.name)}`; a.target="_blank"; a.rel="noopener";
     const line = el("div"); line.append(a); h.append(line);
     hsec.append(h); m.append(hsec);
+    if (d.hotel.lat) m.append(storeSection(d.hotel));
   }
 }
 
