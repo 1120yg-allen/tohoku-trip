@@ -161,6 +161,11 @@ ul.spots a:hover{background:var(--ice)}
 .scat{font-size:11.5px;font-weight:700;color:var(--accent);background:var(--ice);border-radius:6px;padding:2px 7px}
 ul.spots .go{font-size:12px;color:var(--accent);white-space:nowrap}
 
+.apbox{display:grid;gap:8px}
+.apbox+.apbox{margin-top:8px}
+.apbox h3{font-size:15px;color:var(--indigo)}
+.apnote{margin:0;font-size:13px;color:var(--muted)}
+.apbox ul.spots{background:var(--surface)}
 .alts{margin-top:4px;color:var(--muted);line-height:1.5}
 .hotel,.meals{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
 .hotel b{font-size:15px}
@@ -241,6 +246,22 @@ const TRIP = {
         ["10:15","BR118 桃園 → 仙台","托運 23 公斤＋手提 7 公斤；行動電源隨身不可托運",""],
         ["14:25","抵達仙台空港（日本時間）","入境需按指紋、拍臉部照片；之後搭車前往天童溫泉",""],
         ["晚上","飯店內用迎賓會席料理","",""]
+      ],
+      airports:[
+          {title:"桃園機場第二航廈・超商", note:"7-ELEVEN 與全家都在第二航廈 5 樓非管制區，24 小時營業。出境管制區內目前沒有超商（機場宣布最快 2026 年底在 C 區登機長廊開第一家），要買水和零食請在出境前買好；液體不能帶過安檢。",
+           spots:[
+             {cat:"超商", name:"7-ELEVEN 第二航廈", note:"5 樓非管制區・24 小時", q:"7-ELEVEN 桃園機場第二航廈"},
+             {cat:"超商", name:"全家便利商店 第二航廈", note:"5 樓非管制區・24 小時", q:"全家便利商店 桃園機場第二航廈"}
+           ]},
+          {title:"桃園機場・帶去日本的台灣伴手禮", note:"要送日本朋友或導遊的話，第二航廈有義美吉盛等台灣伴手禮店。",
+           spots:[
+             {cat:"伴手禮", name:"義美吉盛 第二航廈", note:"鳳梨酥、牛軋糖等台灣伴手禮", q:"義美吉盛 桃園機場第二航廈"}
+           ]},
+          {title:"仙台空港・抵達後", note:"入境後到搭遊覽車之間，可在 1 樓超商買水和零食。",
+           spots:[
+             {cat:"超商", name:"Daily Yamazaki 仙台空港店", note:"航廈 1 樓・官網營業時間 6:30–20:00", q:"デイリーヤマザキ 仙台空港店"},
+             {cat:"自販機", name:"伴手禮自動販賣機", note:"航廈 1 樓・6:10–22:00", q:"仙台空港 おみやげ自販機"}
+           ]}
       ],
       hotel:{key:"d1", lat:38.36105, lon:140.38324, name:"Hotel View Kuroda 天童黑田飯店", tel:"023-654-1515", intl:"+81-23-654-1515"},
       meals:["溫暖的家","機上套餐","飯店迎賓會席"] },
@@ -358,6 +379,23 @@ const TRIP = {
         ["中午","AEON MALL 購物","午餐自理；超市、藥妝一次買齊，液體類記得放托運",""],
         ["16:15","BR117 仙台 → 桃園","",""],
         ["19:30","抵達桃園機場","家人接機可先打桃園機場旅客服務中心 (03)398-3274 查班機",""]
+      ],
+      airports:[
+          {title:"仙台空港・出境前買伴手禮", warn:"牛舌等肉製品（含真空包、肉乾、含肉的調理包）不能帶進台灣，入境會被沒收並可能罰款。牛舌請在日本吃完，不要買回台灣。", note:"16:15 起飛，伴手禮請在 2 樓出境安檢前買齊。國際線出境後的商店品項我沒查到確定資料，別留到最後才買。",
+           spots:[
+             {cat:"伴手禮", name:"萩の月（菓匠三全）", note:"仙台第一名伴手禮，個別包裝適合分送；總合賣店「萩」、DATE マルシェ等都有", q:"萩の月 仙台空港"},
+             {cat:"伴手禮", name:"仙台ひとくちずんだ餅（井ヶ田）", note:"毛豆泥麻糬，賞味期限較短，買前看日期", q:"井ヶ田 仙台空港"},
+             {cat:"伴手禮", name:"ずんだ茶寮", note:"毛豆泥甜點與名物奶昔，2 樓", q:"ずんだ茶寮 仙台空港"},
+             {cat:"伴手禮", name:"地酒や 華の蔵", note:"宮城日本酒，2 樓・10:00–18:00；酒類算液體，要放托運", q:"華の蔵 仙台空港"},
+             {cat:"商店", name:"総合売店 萩", note:"2 樓出發大廳・7:00–20:00，品項最齊", q:"総合売店 萩 仙台空港"},
+             {cat:"吃", name:"陣中 仙台空港店", note:"牛舌專賣，2 樓・8:00–19:00；牛舌在這裡吃，不要帶回台灣", q:"陣中 仙台空港"},
+             {cat:"超商", name:"Daily Yamazaki 仙台空港店", note:"1 樓・官網營業時間 6:30–20:00", q:"デイリーヤマザキ 仙台空港店"}
+           ]},
+          {title:"桃園機場・回到台灣", note:"19:30 抵達，第二航廈 5 樓的 7-ELEVEN、全家 24 小時營業，可以買晚餐或叫車前補給。",
+           spots:[
+             {cat:"超商", name:"7-ELEVEN 第二航廈", note:"5 樓非管制區・24 小時", q:"7-ELEVEN 桃園機場第二航廈"},
+             {cat:"超商", name:"全家便利商店 第二航廈", note:"5 樓非管制區・24 小時", q:"全家便利商店 桃園機場第二航廈"}
+           ]}
       ],
       hotel:null,
       meals:["飯店","自理","溫暖的家"] }
@@ -615,6 +653,31 @@ function freeSection(f){
   return wrap;
 }
 
+/* ---------- 機場超商・伴手禮 ---------- */
+function airportSection(list){
+  const sec = el("section","block");
+  sec.append(el("div","label","機場超商・伴手禮"));
+  list.forEach(b=>{
+    const box = el("div","apbox");
+    box.append(el("h3",null,b.title));
+    if (b.warn) box.append(el("p","twarn",b.warn));
+    if (b.note) box.append(el("p","apnote",b.note));
+    const ul = el("ul","spots");
+    b.spots.forEach(sp=>{
+      const li=el("li"); const a=el("a");
+      a.href=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(sp.q)}`; a.target="_blank"; a.rel="noopener";
+      a.append(el("span","scat",sp.cat));
+      const bd=el("span","sbody"); bd.append(el("b",null,sp.name), el("small",null,sp.note));
+      a.append(bd, el("span","go","地圖 ›"));
+      li.append(a); ul.append(li);
+    });
+    box.append(ul);
+    sec.append(box);
+  });
+  sec.append(el("p","snote","營業時間以現場為準；資料 2026/11/30 查詢，來源：仙台空港官網、各店家與機場資訊整理。"));
+  return sec;
+}
+
 /* ---------- 畫面 ---------- */
 let current = 0;
 
@@ -741,6 +804,7 @@ function renderDay(){
     li.append(ev); ol.append(li);
   });
   tsec.append(ol); m.append(tsec);
+  if (d.airports) m.append(airportSection(d.airports));
 
   // 餐食
   const msec = el("section","block"); msec.append(el("div","label","餐食"));
