@@ -326,6 +326,21 @@ const TRIP = {
           {name:"跟遊覽車回飯店", tag:"主要", time:"約 18:30 集合",
            how:"自由活動結束後回到導遊指定的集合點，大家一起搭遊覽車回飯店。集合時間、地點以導遊當天宣布為準。",
            warn:"下車時先拍照記下集合點，跟同行的人約好時間；燈飾、商店街人多，提早 10 分往回走。"},
+          {name:"回飯店後想再去市區：市營巴士 815／825 系統", tag:"週六實際班次", time:"約 30–35 分",
+           how:"遊覽車大約 19:00 前後回到飯店。飯店步行約 2 分到「南中山・仙台大観音前」站；仙台站端在西口巴士總站 18 號乗り場（飯店官網資訊）。",
+           times:[
+             ["去程：南中山・仙台大観音前 → 仙台駅（18:30 以後）","18:45・19:45・20:45（末班）"],
+             ["回程：仙台駅前 → 北中山・西中山方向","19:10・19:40・20:10・20:40・21:10・21:45（末班，約 22:15 到站）"]
+           ],
+           warn:"仙台市交通局 2026/4/1 改正的「土曜」班表，12/5 是星期六適用。例：19:45 出發、約 20:20 到市區，玩到 21:30，搭 21:45 末班車回來；錯過末班就只能搭計程車。",
+           links:[["飯店附近站牌時刻表（往返兩方向）","https://www.navi.kotsu.city.sendai.jp/dia/bustime/bus/result.cgi?FreeSelectCode=9159&FreeSelectSeq=*"],
+                  ["仙台駅前全部班次時刻表","https://www.navi.kotsu.city.sendai.jp/dia/bustime/bus/result.cgi?FreeSelectCode=50&FreeSelectSeq=*"]]},
+          {name:"回飯店後想再去市區：計程車", tag:"最方便", time:"約 20–25 分",
+           how:"從飯店出發請櫃台幫忙叫車；回程在仙台站西口計程車招呼站搭，把下方日文給司機看即可。",
+           warn:"車資我沒查到確定數字，以約 10 公里路程估算，大約 ¥3,500–5,000，以跳表為準。幾個人一起分攤比較划算。"},
+          {name:"回飯店後想再去市區：叫車 App", tag:"從飯店出發時用", time:"等車 5–20 分",
+           how:"Uber：在仙台可用，是跟計程車公司合作叫一般計程車，台灣原本的帳號和信用卡就能用。GO：日本車輛最多的叫車 App。DiDi：仙台也能叫車。",
+           warn:"郊區叫車可能要等比較久，請飯店櫃台叫計程車最穩。日本的 LINE 沒有叫車功能。出門前告知導遊或團友。"},
           {name:"萬一錯過遊覽車", tag:"備案", time:"計程車約 20–25 分",
            how:"先打電話或 LINE 給導遊。要自己回飯店的話，仙台站西口有計程車招呼站，把下方日文給司機看即可（約 ¥3,500–5,000，以跳表為準）。"}
         ],
@@ -342,6 +357,8 @@ const TRIP = {
           ["SENDAI 光之樂章 2026 開催期間（仙台市資料）","https://www.city.sendai.jp/kyoikukate/documents/20260819hikapeangels.pdf"],
           ["光之樂章點燈時間整理","https://weathernews.jp/illumi/spot/1302002/"],
           ["飯店官方交通資訊","https://www.pacificgolf.co.jp/sendaihills/hotel/access/"],
+          ["仙台市交通局 時刻表（南中山・仙台大観音前）","https://www.navi.kotsu.city.sendai.jp/dia/bustime/bus/result.cgi?FreeSelectCode=9159&FreeSelectSeq=*"],
+          ["仙台市交通局 時刻表（仙台駅前）","https://www.navi.kotsu.city.sendai.jp/dia/bustime/bus/result.cgi?FreeSelectCode=50&FreeSelectSeq=*"],
           ["飯店常見問題（無接駁車）","https://help.pacificgolf.co.jp/HotelFaq/category2.php?idc=4"],
           ["Uber 仙台","https://www.uber.com/global/ja/cities/sendai"],
           ["仙台叫車 App 比較","https://www.correc.co.jp/taxiappnavi/takusiapurisendai"]
